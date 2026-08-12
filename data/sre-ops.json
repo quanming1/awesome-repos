@@ -14,7 +14,7 @@
         "observability",
         "datadog"
       ],
-      "note": "Datadog 官方给 agent 的 CLI 伴生：200+ 命令覆盖 33 个产品，用 Datadog 的团队让 agent 查监控很方便。"
+      "note": "Datadog 官方出品的 agent CLI 伴生，200+ 命令覆盖 33+ 个 Datadog 产品。让你的 AI agent 能直接查询、分析 Datadog 监控数据。用 Datadog 做可观测的团队，让 agent 参与告警分析、容量评估时直接接入。"
     },
     {
       "name": "VersusControl/versus-incident",
@@ -29,7 +29,7 @@
         "alerting",
         "on-call"
       ],
-      "note": "自托管 AI SRE agent：学系统基线、只升级真正的新问题并接入 on-call，告警疲劳解药。"
+      "note": "自托管 AI SRE agent。它学习你系统的正常基线，只在出现真正的新问题或异常时升级告警，并路由到你的聊天频道和 on-call 平台。解决告警疲劳，适合想减少误报、让 AI 帮忙分诊告警的运维团队。"
     },
     {
       "name": "ongridio/ongrid",
@@ -44,7 +44,7 @@
         "chatops",
         "root-cause-analysis"
       ],
-      "note": "从 Slack/飞书直接指挥的运维 agent，能理解基础设施、找根因、直接修复，值班神器。"
+      "note": "从 Slack / Telegram / 飞书 / 钉钉直接指挥的运维 AI agent。它能理解你的基础设施、定位根因并直接修复，把 ChatOps 和 AIOps 结合。值班时不想切到终端、想在聊天窗口快速处理故障的场景很合适。"
     },
     {
       "name": "databufflabs/databuff",
@@ -59,7 +59,7 @@
         "opentelemetry",
         "observability"
       ],
-      "note": "AI 原生 APM：多 agent 跨 trace/指标/拓扑做根因分析，OpenTelemetry 生态，排查分布式问题快。"
+      "note": "AI 原生的 OpenTelemetry APM，用多 agent 跨 trace、指标、服务拓扑做根因分析。分布式系统排查问题时，它能自动关联多维数据定位根因。适合已经在用 OpenTelemetry、想要智能根因分析的团队。"
     },
     {
       "name": "Arvo-AI/aurora",
@@ -74,7 +74,7 @@
         "sre",
         "langgraph"
       ],
-      "note": "开源 agentic 事故管理与根因分析，Apache 2.0，接 PagerDuty/Datadog/Grafana，SRE 团队可自建。"
+      "note": "开源 agentic 事故管理与根因分析平台，Apache 2.0，用 LangGraph agent 跨 AWS/Azure/GCP/K8s 调查，集成 PagerDuty、Datadog、Grafana、Slack。SRE 团队想自建 AI 事故响应、降低 MTTR 时可评估。"
     },
     {
       "name": "kelos-dev/kelos",
@@ -89,7 +89,7 @@
         "ci-cd",
         "claude"
       ],
-      "note": "Kubernetes 原生编排自主 coding agent，把 agent 当 Pod 调度，需要大规模跑编码 agent 的团队看它。"
+      "note": "Kubernetes 原生的自主 coding agent 编排框架。把 coding agent 当作可调度的工作负载在 K8s 上跑，带 CI/CD 集成。需要大规模、并行跑大量编码 agent 的团队，用它做 agent 的编排与资源管理。"
     }
   ]
 }

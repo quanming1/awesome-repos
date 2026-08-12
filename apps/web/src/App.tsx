@@ -31,7 +31,6 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
 
-  // 首次加载 meta + 全部数据
   useEffect(() => {
     let cancelled = false
     ;(async () => {
@@ -54,7 +53,6 @@ export default function App() {
     }
   }, [])
 
-  // 切换分类：未加载则懒加载（保留已加载的）
   const selectCategory = async (key: string) => {
     setActiveKey(key)
     setPage(1)
@@ -77,13 +75,11 @@ export default function App() {
     return loaded[activeKey]?.repos ?? []
   }, [allRepos, activeKey, loaded])
 
-  // 过滤 + 排序（纯函数，可单测）
   const filtered = useMemo(
     () => filterAndSort(sourceRepos, query),
     [sourceRepos, query],
   )
 
-  // 分页
   const totalPages = useMemo(
     () => pageCount(filtered.length, PAGE_SIZE),
     [filtered.length],
@@ -102,35 +98,57 @@ export default function App() {
     (activeKey !== 'all' && !loaded[activeKey] && meta !== null)
 
   return (
-    <>
-      <header>
-        <h1>
-          Repo Watchlist<span className="dot"> · </span>GitHub 仓库收藏
-        </h1>
-        <p className="sub">
-          本地查到的好仓库 → 写入 <code>data/*.json</code> → push 自动更新
-        </p>
-        <p className="stats">
-          共 <b>{allRepos.length}</b> 个仓库 · <b>{meta?.categories.length ?? 0}</b>{' '}
-          个分类 · 数据更新于 <b>{meta?.updated_at ?? '-'}</b>
-        </p>
-        <div className="controls">
-          <SearchBox value={query} onChange={setQuery} />
-          {meta && (
-            <CategoryTabs
-              categories={meta.categories}
-              activeKey={activeKey}
-              onChange={selectCategory}
-            />
-          )}
-          <ViewSwitch view={view} onChange={changeView} />
+    <div className="layout">
+      {/* ===== 左侧边栏 ===== */}
+      <aside className="sidebar">
+        <div className="brand">
+          <h1 className="brand-title">Repo Watchlist</h1>
+          <p className="brand-sub">GitHub 仓库收藏板</p>
         </div>
-        <button className="theme-toggle" onClick={toggle} title="切换主题">
-          {theme === 'light' ? '🌙' : '☀️'}
-        </button>
-      </header>
 
-      <main>
+        <div className="stats">
+          共 <b>{allRepos.length}</b> 个仓库 · <b>{meta?.categories.length ?? 0}</b> 个分类
+          <br />
+          数据更新于 <b>{meta?.updated_at ?? '-'}</b>
+        </div>
+
+        <div className="sidebar-tools">
+          <SearchBox value={query} onChange={setQuery} />
+
+          {meta && (
+            <div className="nav-section">
+              <div className="nav-label">分类</div>
+              <CategoryTabs
+                categories={meta.categories}
+                activeKey={activeKey}
+                onChange={selectCategory}
+              />
+            </div>
+          )}
+
+          <div className="nav-section">
+            <div className="nav-label">视图</div>
+            <ViewSwitch view={view} onChange={changeView} />
+          </div>
+        </div>
+
+        <div className="sidebar-footer">
+          <button className="theme-toggle" onClick={toggle} title="切换主题">
+            {theme === 'light' ? '🌙 暗色' : '☀️ 亮色'}
+          </button>
+          <a
+            href="https://github.com/quanming1/awesome-repos"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="source-link"
+          >
+            数据源 ↗
+          </a>
+        </div>
+      </aside>
+
+      {/* ===== 右侧内容区 ===== */}
+      <main className="content">
         {viewState.status === 'error' ? (
           <div className="empty">加载失败：{viewState.message}</div>
         ) : isActiveLoading ? (
@@ -159,18 +177,6 @@ export default function App() {
           </>
         )}
       </main>
-
-      <footer>
-        数据源：
-        <a
-          href="https://github.com/quanming1/awesome-repos"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          quanming1/awesome-repos
-        </a>
-        · 维护方式：编辑 <code>data/&lt;分类&gt;.json</code> 后 <code>git push</code>
-      </footer>
-    </>
+    </div>
   )
 }

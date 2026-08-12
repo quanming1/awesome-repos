@@ -1,7 +1,6 @@
 /* ============ 稀土掘金风格主题变量：默认亮色，暗色覆盖 ============ */
 :root {
   --bg: #f5f6f7;
-  --bg-grad: #ffffff;
   --panel: #ffffff;
   --border: #e4e6eb;
   --border-strong: #d0d7de;
@@ -19,11 +18,11 @@
   --shadow-hover: 0 6px 16px rgba(29, 33, 41, 0.1);
   --code-bg: #f2f3f5;
   --row-hover: #f7f8fa;
+  --sidebar-bg: #fafbfc;
 }
 
 :root[data-theme='dark'] {
   --bg: #0d1117;
-  --bg-grad: #10141c;
   --panel: #161b22;
   --border: #30363d;
   --border-strong: #3d444d;
@@ -41,6 +40,7 @@
   --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.5);
   --code-bg: #21262d;
   --row-hover: #1c2128;
+  --sidebar-bg: #10141c;
 }
 
 * {
@@ -62,7 +62,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
     'Microsoft YaHei', Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -73,81 +74,66 @@ code {
   font-size: 0.9em;
 }
 
-/* ============ Header（掘金风格顶栏） ============ */
-header {
-  padding: 28px 20px 16px;
-  text-align: center;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-grad);
-  position: relative;
+/* ============ 左右布局骨架 ============ */
+.layout {
+  display: flex;
+  height: 100vh;
 }
 
-header h1 {
-  font-size: 24px;
+/* ===== 左侧边栏 ===== */
+.sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 18px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.brand-title {
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.5px;
 }
 
-header h1 .dot {
-  color: var(--star);
-}
-
-header .sub {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 4px;
-}
-
-header .stats {
-  color: var(--muted);
+.brand-sub {
   font-size: 13px;
-  margin-top: 8px;
+  color: var(--muted);
+  margin-top: 2px;
 }
 
-header .stats b {
+.sidebar .stats {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.sidebar .stats b {
   color: var(--accent);
 }
 
-.theme-toggle {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--text);
-  font-size: 17px;
-  cursor: pointer;
-  transition: border-color 0.15s, transform 0.15s;
-  box-shadow: var(--shadow);
-}
-
-.theme-toggle:hover {
-  border-color: var(--accent);
-  transform: scale(1.05);
-}
-
-.controls {
-  max-width: 1080px;
-  margin: 16px auto 0;
+.sidebar-tools {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
 }
 
 #search {
-  flex: 1 1 240px;
-  max-width: 360px;
-  padding: 8px 14px;
+  width: 100%;
+  padding: 8px 12px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -157,17 +143,36 @@ header .stats b {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.tabs {
+.nav-section {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 6px;
-  justify-content: center;
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding-left: 4px;
+  margin-bottom: 2px;
+}
+
+/* 分类 tabs 在侧边栏纵向排列 */
+.sidebar .tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .tab {
-  padding: 6px 14px;
-  border-radius: 4px;
-  border: 1px solid transparent;
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: none;
   background: transparent;
   color: var(--muted);
   font-size: 14px;
@@ -177,6 +182,7 @@ header .stats b {
 
 .tab:hover {
   color: var(--accent);
+  background: var(--row-hover);
 }
 
 .tab.active {
@@ -185,9 +191,9 @@ header .stats b {
   font-weight: 600;
 }
 
-/* ============ 视图切换 ============ */
+/* 视图切换：侧边栏横向 segmented */
 .view-switch {
-  display: inline-flex;
+  display: flex;
   border: 1px solid var(--border);
   border-radius: 6px;
   overflow: hidden;
@@ -195,14 +201,16 @@ header .stats b {
 }
 
 .view-btn {
+  flex: 1;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  padding: 6px 12px;
+  padding: 7px 4px;
   border: none;
   background: transparent;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -226,19 +234,60 @@ header .stats b {
   line-height: 1;
 }
 
-/* ============ Main ============ */
-main {
-  max-width: 1080px;
-  margin: 20px auto 60px;
-  padding: 0 16px;
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
 }
 
-/* ============ 卡片视图（掘金卡片） ============ */
-.vlist {
-  height: calc(100vh - 300px);
-  min-height: 400px;
-  overflow-y: auto;
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
   border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+  box-shadow: var(--shadow);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.source-link {
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.source-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== 右侧内容区 ===== */
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 22px 24px;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+/* ============ 卡片视图 ============ */
+.vlist {
+  height: calc(100vh - 120px);
+  overflow-y: auto;
+  border-radius: 8px;
 }
 
 .vlist .vlist-item {
@@ -248,7 +297,7 @@ main {
 .card {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -309,18 +358,12 @@ main {
 }
 
 /* ============ 列表视图 ============ */
-.vlist-list {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
 .list-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 20px;
+  padding: 13px 18px;
   border-bottom: 1px solid var(--border);
   transition: background 0.12s;
 }
@@ -385,7 +428,7 @@ main {
   overflow-x: auto;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .repo-table {
@@ -402,6 +445,8 @@ main {
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
+  position: sticky;
+  top: 0;
 }
 
 .repo-table td {
@@ -439,7 +484,7 @@ main {
 
 .repo-table .col-desc {
   color: var(--muted);
-  max-width: 360px;
+  max-width: 420px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -477,7 +522,7 @@ main {
   border-radius: 3px;
 }
 
-/* ============ 分页（掘金风格） ============ */
+/* ============ 分页 ============ */
 .pagination {
   display: flex;
   align-items: center;
@@ -570,39 +615,47 @@ main {
 .empty {
   text-align: center;
   color: var(--muted);
-  padding: 60px 0;
+  padding: 80px 0;
   font-size: 14px;
 }
 
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  padding: 20px;
-  border-top: 1px solid var(--border);
-}
-
-footer a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-@media (max-width: 640px) {
-  header h1 {
-    font-size: 19px;
-  }
-  .list-row {
+/* ============ 响应式：窄屏时侧边栏变顶部 ===== */
+@media (max-width: 768px) {
+  .layout {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    height: auto;
+    overflow-y: auto;
   }
-  .list-meta {
+
+  body {
+    overflow-y: auto;
+    height: auto;
+  }
+
+  .sidebar {
     width: 100%;
-    justify-content: space-between;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    overflow-y: visible;
   }
-  .theme-toggle {
-    width: 32px;
-    height: 32px;
-    font-size: 15px;
+
+  .sidebar .tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    width: auto;
+    text-align: center;
+  }
+
+  .content {
+    overflow-y: visible;
+    padding: 16px;
+  }
+
+  .vlist {
+    height: auto;
+    overflow-y: visible;
   }
 }

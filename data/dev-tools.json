@@ -14,7 +14,7 @@
         "context",
         "ai-agents"
       ],
-      "note": "Rust 写的仓库上下文工具（MCP），给 agent 喂仓库信息时省 token 又快。"
+      "note": "Rust 写的仓库上下文工具，通过 MCP 给 agent 喂代码信息。核心价值是快和 context 效率高，能显著降低 agent 理解仓库时的 token 开销。给 coding agent 接仓库索引、想省 token 提速的场景很实用。"
     },
     {
       "name": "bgauryy/octocode",
@@ -29,7 +29,7 @@
         "cli",
         "ai-agents"
       ],
-      "note": "代码研究平台：跨本地代码库和整个 GitHub 找上下文，MCP/CLI 双形态，理解大型代码库利器。"
+      "note": "代码研究平台，跨你的代码库和整个 GitHub 查找、理解、佐证上下文，支持 MCP 和 CLI 两种形态。适合需要快速摸清一个大型代码库、或让 agent 在海量代码中精准定位上下文的场景，代码理解方向的好工具。"
     },
     {
       "name": "divar-ir/ai-doc-gen",
@@ -43,7 +43,7 @@
         "claude-code",
         "multi-agent"
       ],
-      "note": "多 agent 自动分析代码库生成文档，支持 GitLab 集成，接手老项目补文档时能省大量时间。"
+      "note": "多 agent 自动分析代码库并生成完整文档，支持 GitLab 集成和并发处理。接手一个缺乏文档的老项目时，它能自动梳理出可读文档，大幅减少人工补文档的时间。适合团队知识沉淀和新人 onboarding。"
     },
     {
       "name": "harshkedia177/axon",
@@ -58,7 +58,7 @@
         "mcp",
         "dead-code-detection"
       ],
-      "note": "把代码库索引成知识图谱再暴露给 MCP，还带死代码检测，理解模块依赖关系很直观。"
+      "note": "把代码库索引成知识图谱再暴露给 MCP 的智能引擎，还内置死代码检测。能帮你看清模块、符号之间的依赖关系，找出无用代码。理解架构、做重构前梳理依赖、清理死代码时很有用。"
     },
     {
       "name": "rajudandigam/agent-inspect",
@@ -73,7 +73,7 @@
         "cli",
         "ai-agents"
       ],
-      "note": "把 TS agent 的运行轨迹（工具调用/LLM 调用/失败）变成可读执行树，调试 agent 行为的利器。"
+      "note": "把 TypeScript agent 的运行轨迹（工具调用、LLM 调用、结构化日志、失败、耗时）转成可读的执行树，本地查看。agent 行为不透明、难以调试时，它是定位『agent 到底做了什么、哪步出错』的利器，适合 agent 开发者。"
     },
     {
       "name": "ReviewStage/stage-cli",
@@ -87,7 +87,7 @@
         "cli",
         "developer-tools"
       ],
-      "note": "把本地改动切成小章节逐个 review 的查看器，兼容任意 agent，审查大 diff 时心智负担小很多。"
+      "note": "把本地改动切成一个个小章节逐个 review 的查看器，兼容任意 agent。审查大 diff 时不用一次性看几百行，按章节逐步过，心智负担小很多。做 AI 生成代码的人工复核时体验明显改善。"
     }
   ]
 }

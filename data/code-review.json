@@ -14,7 +14,7 @@
         "code-analysis",
         "ai-agents"
       ],
-      "note": "Capital One 出品的攻击者视角源码漏洞分析工具，安全扫描自动化，大厂背书质量有保证。"
+      "note": "Capital One 开源的攻击者视角源码安全分析工具。主动、前瞻地扫描源代码漏洞，而不是被动等报告。大厂背书质量有保证，适合想在 CI 里加一道安全扫描、或做安全左移的团队。"
     },
     {
       "name": "google/mantis",
@@ -28,7 +28,7 @@
         "code-review",
         "ai-agents"
       ],
-      "note": "谷歌开源的安全审查 skills 集，让 agent 自主发现、复现、修复漏洞，安全团队参考价值高。"
+      "note": "谷歌开源的模块化安全审查 skills 集，跨技术栈，让 AI coding agent 自主发现、复现并修复漏洞。把安全审查能力以 skill 形式注入现有 agent，安全团队评估 agent 安全能力的参考标杆。"
     },
     {
       "name": "codexstar69/bug-hunter",
@@ -43,7 +43,7 @@
         "claude-code",
         "codex"
       ],
-      "note": "对抗式 bug 猎手：多 agent 管线找漏洞/逻辑错误并自动修复，在安全分支上干活，敢用。"
+      "note": "对抗式 bug 猎手：多 agent 管线找安全漏洞、逻辑错误、运行时 bug，并能在安全分支上自动修复。兼容 Claude Code、Codex、Copilot CLI 等主流 harness。想要『攻击者视角找问题 + 自动修』闭环的场景适用。"
     },
     {
       "name": "Community-Access/accessibility-agents",
@@ -58,7 +58,7 @@
         "claude",
         "wcag"
       ],
-      "note": "11 个无障碍审查 agent，强制 WCAG 2.2 AA 合规，做 toB/政务项目必须过无障碍时很有用。"
+      "note": "11 个专注无障碍的审查 agent，强制 WCAG 2.2 AA 合规，兼容 Claude Code、Copilot、Claude Desktop。让 AI 生成的代码不再出现无障碍问题，做 toB、政务、面向大众产品时必须过无障碍合规时很实用。"
     },
     {
       "name": "spencermarx/open-code-review",
@@ -72,7 +72,7 @@
         "code-review",
         "claude-code"
       ],
-      "note": "模拟一个工程师团队做代码审查，带讨论过程，想要多人视角的 review 结果时用。"
+      "note": "模拟一个可定制的工程师团队做代码审查，内置成员间的讨论过程，输出多视角的 review 结论。比单 agent review 更接近真实团队协作，想要『多人视角交叉审查』效果时可作为 PR 审查的补充。"
     },
     {
       "name": "TheMorpheus407/RepoLens",
@@ -87,7 +87,7 @@
         "audit",
         "ai-agents"
       ],
-      "note": "280 个专家 agent 做代码/安全/基础设施审计，覆盖面广，适合上线前全量体检。"
+      "note": "280 个专家 agent 做多维度代码审计，覆盖代码质量、安全测试、基础设施审查。适合上线前对仓库做一次全量体检，或定期巡检。agent 数量多、覆盖面广是亮点，适合需要广度审查的场景。"
     }
   ]
 }

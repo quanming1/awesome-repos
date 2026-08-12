@@ -14,7 +14,7 @@
         "ai-developer",
         "autonomous-agents"
       ],
-      "note": "开源自主软件开发系统：给个 issue 就能自动产出 PR，适合研究 agent 端到端编码流程。"
+      "note": "开源自主软件开发系统。给它一个 issue 描述，它会自动规划、编码、测试并提交 PR，全程无人值守。适合想研究 agent 端到端编码流程、或想让 AI 承包简单开发任务的团队，是观察自主编码 agent 架构的优质样本。"
     },
     {
       "name": "clawkwork/clawk",
@@ -29,7 +29,7 @@
         "claude-code",
         "codex"
       ],
-      "note": "给 coding agent 开一次性 Linux VM 的沙箱工具，防止 agent 乱动本地环境，日常跑不信任的 agent 很实用。"
+      "note": "给 coding agent 开一次性 Linux VM 的沙箱工具。agent 在隔离环境里跑，不污染你的本机，跑完即弃。当你不完全信任某个 agent（怕它乱删文件、跑危险命令）又想让它在真实环境干活时，这是最实用的安全隔离方案。"
     },
     {
       "name": "MadAppGang/claudish",
@@ -43,7 +43,7 @@
         "claude",
         "claudecode"
       ],
-      "note": "把 Claude Code 换成任意模型跑，想用非官方模型体验最强 harness 时用它。"
+      "note": "让 Claude Code 这套最强的 coding agent 体验跑在任意模型上。如果你只有其他模型的订阅（如 DeepSeek、GLM、Kimi），又想体验 Claude Code 级别的 harness，用它桥接。对想用非 Anthropic 模型做 agent 编码的人很有价值。"
     },
     {
       "name": "FailproofAI/failproofai",
@@ -58,7 +58,7 @@
         "claude-code",
         "claude-hooks"
       ],
-      "note": "agent 运行时的安全网：拦截死循环、危险命令和 secret 泄漏，本地零延迟，适合给 Claude Code/Codex 挂防护。"
+      "note": "coding agent 的运行时安全网。钩进 Claude Code / Codex 等 harness，本地零延迟拦截死循环、危险操作、secret 泄漏，避免 agent 把事故搞大。适合让 agent 长时间自主跑任务时兜底，属于 agent 可靠性方向的代表性项目。"
     },
     {
       "name": "usewhale/Whale",
@@ -72,7 +72,7 @@
         "deepseek",
         "mcp"
       ],
-      "note": "DeepSeek 专用的终端 coding agent，prompt 缓存命中率高、上下文 1M，DeepSeek 重度用户值得试。"
+      "note": "面向 DeepSeek 优化的终端 coding agent。主打约 98% 的 prompt 缓存命中率和 1M 超长上下文，对长文档/大仓库场景 token 消耗友好。DeepSeek 重度用户想找一个顺手、省钱的终端 agent 值得试。"
     },
     {
       "name": "qwen-code-dev-bot/oh-my-cli",
@@ -86,7 +86,7 @@
         "cli",
         "coding-agent"
       ],
-      "note": "基于 Qwen Code 的极简自主编码 CLI，代码量小，适合读源码学 agent 循环怎么写的。"
+      "note": "基于 Qwen Code 的极简自主编码 CLI。代码量小、结构简单，非常适合作为学习 agent 主循环、工具调用、上下文管理怎么实现的入门样本，读一遍就能理解一个 coding agent 的核心骨架。"
     }
   ]
 }

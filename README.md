@@ -15,12 +15,13 @@
 
 ## 页面特性
 
+- **左右架构布局**：左侧边栏（搜索/分类/视图/主题）+ 右侧内容区独立滚动，一屏可见更多内容
 - **三视图切换**：卡片 / 列表 / 表格（工具栏切换，localStorage 记忆）
 - **稀土掘金风格 UI**，亮/暗主题切换（默认亮色，localStorage 记忆）
 - 分类导航（由 `meta.json` 驱动，新增分类不用改代码）
 - 关键词搜索（名称 / 描述 / 个人备注 / 标签）
 - 按 stars 排序、分页 + 虚拟列表（大数据量流畅）
-- 骨架屏加载、响应式
+- 骨架屏加载、响应式（窄屏自动降级为上下布局）
 
 ## 项目结构
 
@@ -72,7 +73,7 @@ awesome-repos/
       "url": "https://github.com/owner/repo",
       "stars": 1234,
       "description": "readme 摘要（可选）",
-      "note": "个人一句话描述：这仓库解决什么问题（可选，页面优先展示）",
+      "note": "个人描述：这仓库是什么、解决什么问题、适合谁用（可选，页面优先展示）",
       "language": "Go",
       "updated": "2026-08-01",
       "topics": ["tag1", "tag2"]
@@ -83,7 +84,7 @@ awesome-repos/
 
 字段说明：
 - `name` / `url` — 必填
-- `note` — **个人描述**（自己写的，区别于 readme 的 `description`），页面展示优先用 `note`
+- `note` — **个人描述**（自己写的，区别于 readme 的 `description`），建议 2-3 句说清是什么/解决什么问题/适合谁，页面展示优先用 `note`
 - `description` — readme 摘要（可选）
 - `stars` / `language` / `updated` — 可选，卡片/表格展示
 - `topics` — 可选，标签 chip + 参与搜索

@@ -26,7 +26,8 @@
       "name": "owner/repo",
       "url": "https://github.com/owner/repo",
       "stars": 1234,
-      "description": "一句话中文说明（不要直接抄英文 README，写清这仓库解决什么问题）",
+      "description": "readme 摘要（可选，可自动抓取）",
+      "note": "个人描述：是什么/解决什么问题/适合谁用（可选，页面优先展示，建议 2-3 句）",
       "language": "Go",
       "updated": "YYYY-MM-DD",
       "topics": ["tag1", "tag2"]
@@ -38,9 +39,10 @@
 规则：
 - `schema` 必须是 `2`；`updated_at` 每次改动都要更新为当天日期
 - `repos` 是数组；条目 `name`（owner/repo）全局唯一，不得重复
+- `note` 是**个人描述**（区别于 readme 的 `description`），页面优先展示 `note`；建议写 2-3 句说清这仓库是什么、解决什么问题、适合谁用，不要只抄英文 README
 - 新增条目插到数组末尾即可（页面会按 stars 排序，顺序无所谓）
-- `description` 用中文写清楚用途，别照抄英文原文
-- 不要修改已有条目的 `name`/`url`（会破坏去重）；其他字段（stars/description 等）可更新
+- `description` 是 readme 摘要（可留空或自动抓取）；真正要写的个人理解放 `note`
+- 不要修改已有条目的 `name`/`url`（会破坏去重）；其他字段（stars/note/description 等）可更新
 
 ### 分片规则（防止单文件无限膨胀）
 
