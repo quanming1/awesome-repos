@@ -2,8 +2,19 @@
 import { memo } from 'react'
 import type { Repo } from '../../types'
 import { displayDesc } from '../../lib/utils'
+import { FavoriteButton } from '../FavoriteButton'
 
-export const TableView = memo(function TableView({ repos }: { repos: Repo[] }) {
+interface Props {
+  repos: Repo[]
+  favoriteIds?: Set<string>
+  onToggle?: (repo: Repo) => void
+}
+
+export const TableView = memo(function TableView({
+  repos,
+  favoriteIds,
+  onToggle,
+}: Props) {
   return (
     <div className="table-wrap">
       <table className="repo-table">
@@ -15,6 +26,7 @@ export const TableView = memo(function TableView({ repos }: { repos: Repo[] }) {
             <th className="col-stars">Stars</th>
             <th className="col-updated">更新</th>
             <th className="col-tags">标签</th>
+            {onToggle ? <th className="col-fav">收藏</th> : null}
           </tr>
         </thead>
         <tbody>
@@ -42,6 +54,15 @@ export const TableView = memo(function TableView({ repos }: { repos: Repo[] }) {
                     ))}
                   </div>
                 </td>
+                {onToggle ? (
+                  <td className="col-fav">
+                    <FavoriteButton
+                      repo={r}
+                      active={favoriteIds?.has(r.name) ?? false}
+                      onToggle={onToggle}
+                    />
+                  </td>
+                ) : null}
               </tr>
             )
           })}

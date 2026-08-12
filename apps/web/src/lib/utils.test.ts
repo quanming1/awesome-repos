@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import {
   displayDesc,
   filterAndSort,
+  formatTime,
   pageCount,
   pageItems,
   slicePage,
@@ -94,5 +95,17 @@ describe('displayDesc', () => {
 
   it('都没有返回空串', () => {
     expect(displayDesc({ name: 'x/y', url: 'u' })).toBe('')
+  })
+})
+
+describe('formatTime', () => {
+  it('格式化为 YYYY-MM-DD HH:mm', () => {
+    const d = new Date(2026, 7, 12, 9, 5) // 本地时区 2026-08-12 09:05
+    expect(formatTime(d.getTime())).toBe('2026-08-12 09:05')
+  })
+
+  it('月/日/时分个位数补零', () => {
+    const d = new Date(2026, 0, 3, 8, 7)
+    expect(formatTime(d.getTime())).toBe('2026-01-03 08:07')
   })
 })

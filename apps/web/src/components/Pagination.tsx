@@ -1,23 +1,12 @@
 /** 分页控件 */
 import { memo } from 'react'
+import { pageItems } from '../lib/utils'
 
 interface Props {
   page: number
   pageCount: number
   total: number
   onChange: (page: number) => void
-}
-
-function pageItems(page: number, count: number): (number | '…')[] {
-  if (count <= 7) return Array.from({ length: count }, (_, i) => i + 1)
-  const items: (number | '…')[] = [1]
-  const start = Math.max(2, page - 1)
-  const end = Math.min(count - 1, page + 1)
-  if (start > 2) items.push('…')
-  for (let i = start; i <= end; i++) items.push(i)
-  if (end < count - 1) items.push('…')
-  items.push(count)
-  return items
 }
 
 export const Pagination = memo(function Pagination({ page, pageCount, total, onChange }: Props) {

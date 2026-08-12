@@ -1,5 +1,5 @@
 import { describe, expect, it, mock } from 'bun:test'
-import { render } from '@testing-library/react'
+import { fireEvent, render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Pagination } from './Pagination'
 
@@ -48,5 +48,24 @@ describe('Pagination', () => {
       <Pagination page={3} pageCount={3} total={244} onChange={mock(() => {})} />,
     )
     expect(getByRole('button', { name: '›' })).toBeDisabled()
+  })
+
+  it('页数多时渲染省略号（utils pageItems 边界窗口）', () => {
+    const { getAllByText } = render(
+      <Pagination page={6} pageCount={12} total={1200} onChange={mock(() => {})} />,
+    )
+    // [1, '…', 5, 6, 7, '…', 12] —— 两个省略号
+    expect(getAllByText('…')).toHaveLength(2)
+  })
+
+  it('‹ › 点击回调 page±1', () => {
+    const onChange = mock((p: number) => p)
+    const { getByRole } = render(
+      <Pagination page={3} pageCount={5} total={500} onChange={onChange} />,
+    )
+    fireEvent.click(getByRole('button', { name: '‹' }))
+    expect(onChange).toHaveBeenCalledWith(2)
+    fireEvent.click(getByRole('button', { name: '›' }))
+    expect(onChange).toHaveBeenCalledWith(4)
   })
 })

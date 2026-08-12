@@ -2,6 +2,9 @@
 import { afterEach } from 'bun:test'
 import { cleanup } from '@testing-library/react'
 
+// IndexedDB polyfill：bun/jsdom 无原生 IndexedDB，Dexie 依赖 globalThis.indexedDB
+import 'fake-indexeddb/auto'
+
 // React 19 的 act 环境标志：@testing-library/react 在 bun 下无法自动检测，显式开启
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
 

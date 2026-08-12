@@ -1,7 +1,7 @@
 {
   "name": "web",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,7 +13,10 @@
     "test:coverage": "bun test --coverage --parallel=1"
   },
   "dependencies": {
+    "@mantine/core": "^9.5.1",
+    "@mantine/hooks": "^9.5.1",
     "@tanstack/react-virtual": "^3.14.9",
+    "dexie": "^4.4.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
@@ -26,6 +29,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.5",
+    "fake-indexeddb": "^6.2.5",
     "jsdom": "^30.0.1",
     "oxlint": "^1.78.0",
     "rolldown-vite": "^7.3.1",

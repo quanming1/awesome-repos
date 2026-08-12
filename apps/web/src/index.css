@@ -13,7 +13,6 @@
   --star: #ff7d00;
   --chip-bg: #f2f3f5;
   --chip-border: #e4e6eb;
-  --sk: #eef0f2;
   --shadow: 0 1px 2px rgba(29, 33, 41, 0.04);
   --shadow-hover: 0 6px 16px rgba(29, 33, 41, 0.1);
   --code-bg: #f2f3f5;
@@ -35,7 +34,6 @@
   --star: #f0b429;
   --chip-bg: #21262d;
   --chip-border: #30363d;
-  --sk: #21262d;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.5);
   --code-bg: #21262d;
@@ -126,23 +124,6 @@ code {
   flex: 1;
 }
 
-#search {
-  width: 100%;
-  padding: 8px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--text);
-  font-size: 13px;
-  outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-#search:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
 .nav-section {
   display: flex;
   flex-direction: column;
@@ -189,6 +170,14 @@ code {
   color: var(--accent);
   background: var(--accent-soft);
   font-weight: 600;
+}
+
+/* "我的收藏" tab：左侧文字 + 右侧数量 badge */
+.fav-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 /* 视图切换：侧边栏横向 segmented */
@@ -244,26 +233,6 @@ code {
   margin-top: auto;
 }
 
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--text);
-  font-size: 12px;
-  cursor: pointer;
-  transition: border-color 0.15s, transform 0.15s;
-  box-shadow: var(--shadow);
-}
-
-.theme-toggle:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
-}
-
 .source-link {
   font-size: 12px;
   color: var(--accent);
@@ -310,6 +279,13 @@ code {
   border-color: var(--accent-border);
   transform: translateY(-2px);
   box-shadow: var(--shadow-hover);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .card .name {
@@ -579,36 +555,11 @@ code {
   align-self: center;
 }
 
-/* ============ 骨架屏 ============ */
-.sk {
-  border-radius: 4px;
-  background: var(--sk);
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-.sk-name {
-  width: 55%;
-  height: 16px;
-}
-
-.sk-line {
-  height: 12px;
-}
-
-.sk-meta {
-  width: 40%;
-  height: 12px;
-  margin-top: 4px;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
+/* ============ 骨架屏（Mantine Skeleton 容器） ============ */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 /* ============ 其它 ============ */
@@ -658,4 +609,43 @@ code {
     height: auto;
     overflow-y: visible;
   }
+}
+
+/* ============ 收藏视图 ============ */
+.fav-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fav-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fav-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.fav-title b {
+  color: var(--accent);
+}
+
+.fav-list {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fav-time {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fav-empty {
+  padding: 60px 0;
 }

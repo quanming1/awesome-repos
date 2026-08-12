@@ -9,7 +9,8 @@
 |---|---|---|
 | `data/meta.json` | 分类索引：key / label / files（支持分片） | 新增分类、改名分类 |
 | `data/<key>.json` | 某分类的仓库列表 | 日常加仓库 |
-| `apps/web/src/*` | React 应用（页面逻辑/样式/数据加载） | 页面功能改动 |
+| `apps/web/src/db/db.ts` | **IndexedDB 收藏数据层**（Dexie：favorites 表 / CRUD / 订阅） | 收藏功能改动 |
+| `apps/web/src/*` | React 应用（页面逻辑/样式/数据加载/收藏 UI） | 页面功能改动 |
 | `.github/workflows/deploy.yml` | 自动构建 + 部署 Pages | 部署改动 |
 | `README.md` / `AGENTS.md` | 文档 | 结构性变化时同步更新 |
 
@@ -65,6 +66,16 @@
 
 - `key` 唯一、小写短横线命名（如 `ai-agents`）；`label` 是页面显示的标题
 - 新增分类：加一个 category 项 + 新建对应数据文件；**页面代码无需改动**（分类由 meta 驱动）
+
+## 本地收藏（IndexedDB）约定
+
+- 数据层唯一入口：`apps/web/src/db/db.ts`。**任何收藏操作（增/删/清空/查询/订阅）都走这里**，不要直接操作 Dexie 实例 `db`，不要另起 localStorage 方案存收藏
+- 表 `favorites`：主键 `name`（= 仓库名，协议全局唯一）；字段为仓库快照 + `favoritedAt`（收藏时间，列表按此倒序）
+- 收藏是**浏览器本地行为**：不写回 `data/` JSON、不参与分片规则、不随 git 提交；换浏览器/清缓存即丢失（刻意设计，见 README）
+- UI 层状态统一用 `src/hooks/useFavorites.ts`（订阅 db 变更自动刷新）；按钮组件用 `src/components/FavoriteButton.tsx`（三视图共用）
+- 展示时 `mergeFavorite()` 合并数据源最新字段：数据源有的字段以数据源为准，仓库下架则回退快照
+- 测试：fake-indexeddb polyfill 在 `src/test/setup.ts` 全局注入；每个涉及收藏的测试文件 beforeEach 必须 `db.favorites.clear()` 隔离
+- 组件库 **Mantine v9**：主题在 `src/theme.ts`（主色对齐掘金蓝）；新增交互组件优先用 Mantine，深度定制的存量组件（虚拟列表/分页/三视图）保持自研
 
 ## 日常任务：添加一个仓库
 

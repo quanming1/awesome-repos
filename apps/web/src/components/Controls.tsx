@@ -1,5 +1,6 @@
-/** 分类 Tabs（由 meta.json 驱动）+ 搜索框 */
+/** 分类 Tabs（由 meta.json 驱动）+ 搜索框（Mantine TextInput） */
 import { memo } from 'react'
+import { TextInput } from '@mantine/core'
 import type { CategoryMeta } from '../types'
 
 interface TabsProps {
@@ -41,13 +42,16 @@ interface SearchProps {
 
 export const SearchBox = memo(function SearchBox({ value, onChange }: SearchProps) {
   return (
-    <input
+    <TextInput
       id="search"
       type="search"
       placeholder="搜索名称 / 描述 / 标签…"
       autoComplete="off"
+      size="sm"
       value={value}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(e) => onChange(e.currentTarget.value)}
+      leftSection={<span aria-hidden>🔍</span>}
+      aria-label="搜索仓库"
     />
   )
 })

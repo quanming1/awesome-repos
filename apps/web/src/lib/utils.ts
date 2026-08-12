@@ -65,3 +65,10 @@ export function pageItems(page: number, count: number): (number | '…')[] {
 export function displayDesc(repo: Repo): string {
   return (repo.note ?? '').trim() || (repo.description ?? '').trim()
 }
+
+/** 格式化时间戳为本地时间 'YYYY-MM-DD HH:mm'（收藏时间展示） */
+export function formatTime(ts: number): string {
+  const d = new Date(ts)
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
+}
