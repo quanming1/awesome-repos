@@ -3,6 +3,16 @@
 > 版本变更记录。**约定：`data/` 下的 JSON 数据增删改不进入本文件**（那属于数据维护，不是项目版本变更）。
 > 仅记录代码、结构、功能、构建、测试等工程层面的变化。
 
+## [2.2.0] - 2026-08-12
+
+### 变更（技术栈升级）
+- **包管理：pnpm → Bun**（workspace 改用 `package.json` 的 `workspaces` 字段，`bun install` / `bun.lock`）
+- **构建引擎：Vite → rolldown-vite**（Rolldown 引擎，内部基于 Oxc，构建提速约 6 倍：1.4s → 0.24s）
+- **Lint：新增 oxlint**（Oxc 生态，0 配置起步，CI 强制执行）
+- **测试：Vitest → bun test**（bun 内置运行器；jsdom 手动环境 + jest-dom matchers 扩展 + 显式 cleanup）
+- 测试并发：`--parallel=1` 串行规避 bun 多 worker 下 jsdom 全局共享污染（39 用例 5s 内完成）
+- CI（deploy.yml）：pnpm → oven-sh/setup-bun，新增 lint 步骤
+
 ## [2.1.1] - 2026-08-12
 
 ### 变更

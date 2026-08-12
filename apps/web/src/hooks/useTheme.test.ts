@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { act, renderHook } from '@testing-library/react'
 import { useTheme } from './useTheme'
 

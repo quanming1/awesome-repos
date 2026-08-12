@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { clearCache, fetchAllCategories, fetchCategory, fetchMeta } from './api'
 import type { Meta } from './types'
 
@@ -19,45 +19,63 @@ const META: Meta = {
   ],
 }
 
+type FetchFn = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>
+
+/** fetch 的 mock 类型（bun 的 Mock 支持 mockResolvedValue / mockImplementation） */
+type FetchMock = FetchFn & {
+  mockResolvedValue(v: Response): void
+  mockImplementation(fn: FetchFn): void
+  mock: { calls: unknown[][] }
+}
+
+const originalFetch = globalThis.fetch
+
+function stubFetch(impl?: FetchFn): FetchMock {
+  const fn = mock(impl ?? (() => Promise.resolve(new Response('', { status: 404 }))))
+  globalThis.fetch = fn as unknown as typeof fetch
+  return fn as unknown as FetchMock
+}
+
 describe('api 数据层', () => {
   beforeEach(() => {
     clearCache()
-    vi.stubGlobal('fetch', vi.fn())
   })
 
   afterEach(() => {
-    vi.unstubAllGlobals()
+    globalThis.fetch = originalFetch
   })
 
   it('fetchMeta 只请求一次（缓存）', async () => {
-    const fetchMock = vi.mocked(fetch)
-    fetchMock.mockResolvedValue(
-      new Response(JSON.stringify(META), { status: 200 }),
-    )
+    const fetchMock = stubFetch()
+    fetchMock.mockResolvedValue(new Response(JSON.stringify(META), { status: 200 }))
     const a = await fetchMeta()
     const b = await fetchMeta()
     expect(a).toEqual(META)
     expect(b).toEqual(META)
-    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(fetchMock.mock.calls).toHaveLength(1)
   })
 
   it('fetchCategory 合并分片并按 name 去重', async () => {
-    const fetchMock = vi.mocked(fetch)
-    fetchMock
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            schema: 2,
-            updated_at: '2026-08-10',
-            repos: [
-              { name: 'x/one', url: 'u1' },
-              { name: 'x/dup', url: 'u2' },
-            ],
-          }),
-          { status: 200 },
-        ),
-      )
-      .mockResolvedValueOnce(
+    const fetchMock = stubFetch()
+    let call = 0
+    fetchMock.mockImplementation(() => {
+      call++
+      if (call === 1) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              schema: 2,
+              updated_at: '2026-08-10',
+              repos: [
+                { name: 'x/one', url: 'u1' },
+                { name: 'x/dup', url: 'u2' },
+              ],
+            }),
+            { status: 200 },
+          ),
+        )
+      }
+      return Promise.resolve(
         new Response(
           JSON.stringify({
             schema: 2,
@@ -70,6 +88,7 @@ describe('api 数据层', () => {
           { status: 200 },
         ),
       )
+    })
 
     const cat = await fetchCategory(META.categories[0])
     expect(cat.repos.map((r) => r.name)).toEqual(['x/one', 'x/dup', 'x/three'])
@@ -77,8 +96,7 @@ describe('api 数据层', () => {
   })
 
   it('fetchAllCategories 并行加载全部分类', async () => {
-    const fetchMock = vi.mocked(fetch)
-    // 每次调用返回新的 Response（body 只能读一次）
+    const fetchMock = stubFetch()
     fetchMock.mockImplementation(() =>
       Promise.resolve(
         new Response(
@@ -98,7 +116,7 @@ describe('api 数据层', () => {
   })
 
   it('fetch 失败时抛出错误', async () => {
-    vi.mocked(fetch).mockResolvedValue(new Response('', { status: 404 }))
+    stubFetch(() => Promise.resolve(new Response('', { status: 404 })))
     await expect(fetchCategory(META.categories[1])).rejects.toThrow(/404/)
   })
 })

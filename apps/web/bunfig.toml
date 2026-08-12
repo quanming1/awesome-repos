@@ -1,0 +1,7 @@
+# Bun 配置（测试）
+[test]
+preload = ["./src/test/setup.ts"]
+isolate = true
+coverage = true
+coverageReporter = ["text", "lcov"]
+coverageDir = "./coverage"

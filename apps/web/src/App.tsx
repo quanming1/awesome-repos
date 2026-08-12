@@ -86,7 +86,7 @@ export default function App() {
   )
   const pageRepos = useMemo(
     () => slicePage(filtered, page, PAGE_SIZE),
-    [filtered, page, PAGE_SIZE],
+    [filtered, page],
   )
 
   useEffect(() => {

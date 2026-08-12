@@ -76,16 +76,17 @@
 
 ## 构建与部署
 
-- 包管理器：**pnpm**（根目录 `pnpm-workspace.yaml`，workspace 为 `apps/*`）
-- 本地构建：`pnpm build`（= `tsc -b && vite build`，产物在 `apps/web/dist`）
-- 本地预览带数据：`pnpm build && cp -r data apps/web/dist/data && pnpm preview`
-- 部署：push 到 `main` 自动触发 `.github/workflows/deploy.yml`（install → build → copy data → deploy-pages）
-- 改动后必须本地 `pnpm build` 通过再提交
+- 包管理器：**Bun**（根目录 `package.json` 的 `workspaces` 字段，workspace 为 `apps/*`）
+- 本地构建：`bun run build`（= `tsc -b && vite build`（rolldown-vite），产物在 `apps/web/dist`）
+- 本地预览带数据：`bun run build && cp -r data apps/web/dist/data && bun run preview`
+- 代码检查：`bun run lint`（oxlint）；测试：`bun run test`（bun test，串行 `--parallel=1`）
+- 部署：push 到 `main` 自动触发 `.github/workflows/deploy.yml`（lint → test → build → copy data → deploy-pages）
+- 改动后必须本地 `bun run lint && bun run build && bun run test` 通过再提交
 
 ## 禁止事项
 
 - 不删除 / 不重命名已有仓库条目（`name`/`url`）
 - 不改变 `schema` 版本号，除非协议升级并同步更新 `apps/web/src/types.ts` 与页面逻辑
 - 不把 JSON 塞进单个无限膨胀的文件 — 超 150 条必须分片
-- 不提交 `node_modules`、`dist`、`pnpm-lock.yaml` 之外的大文件（`.gitignore` 已排除，注意别 `git add -f`）
+- 不提交 `node_modules`、`dist`、`bun.lock` 之外的大文件（`.gitignore` 已排除，注意别 `git add -f`）
 - 不擅自改部署方式（Pages 已配置为 GitHub Actions 部署）

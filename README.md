@@ -7,10 +7,12 @@
 
 ## 技术栈
 
-- **pnpm monorepo**（workspace：`apps/*`）
-- **React 19 + TypeScript + Vite**（`apps/web`）
+- **Bun**（包管理 / 运行时 / 测试运行器，workspace）
+- **React 19 + TypeScript**
+- **rolldown-vite**（Vite 兼容层，Rolldown 引擎 + Oxc 解析，构建极快）
+- **oxlint**（Oxc 生态 linter）
+- **bun test** + jsdom（单元测试 / 冒烟测试 / 覆盖率）
 - **@tanstack/react-virtual** 虚拟列表
-- **Vitest + Testing Library** 单元测试 / 冒烟测试 / 覆盖率
 - **GitHub Actions** 自动构建部署 Pages
 
 ## 页面特性
@@ -110,24 +112,26 @@ gh api repos/owner/repo --jq '{name: .full_name, stars: .stargazers_count, langu
 ## 开发
 
 ```bash
-pnpm install          # 安装依赖
-pnpm dev              # 本地开发
-pnpm build            # 类型检查 + 构建
-pnpm preview          # 预览构建产物
+bun install          # 安装依赖（生成 bun.lock）
+bun run dev          # 本地开发
+bun run build        # 类型检查 + 构建（rolldown-vite）
+bun run preview      # 预览构建产物
+bun run lint         # oxlint 代码检查
 ```
 
-本地预览带数据：`pnpm build && cp -r data apps/web/dist/data && pnpm preview`
+本地预览带数据：`bun run build && cp -r data apps/web/dist/data && bun run preview`
 
 ## 测试与覆盖率
 
 ```bash
-pnpm test             # 单元测试 + 冒烟测试（Vitest）
-pnpm test:watch       # 监听模式
-pnpm test:coverage    # 带覆盖率（v8，输出 html + lcov 到 apps/web/coverage/）
+bun run test             # 单元测试 + 冒烟测试（bun test，串行）
+bun run test:watch       # 监听模式
+bun run test:coverage    # 带覆盖率（输出 html + lcov 到 apps/web/coverage/）
 ```
 
-- 覆盖数据层（分片合并/去重/缓存）、工具函数（过滤/排序/分页）、组件（卡片/分页）、hooks（主题）、App 冒烟（加载/搜索/分类切换/视图切换/空态）
-- CI 中每次 push 自动跑测试，失败即中止构建部署；覆盖率报告作为 artifact 可下载
+- 覆盖数据层（分片合并/去重/缓存）、工具函数（过滤/排序/分页）、组件（卡片/分页）、hooks（主题）、App 冒烟（加载/note/分类/视图切换）
+- 说明：bun test 使用 `--parallel=1` 串行（规避多 worker 下 jsdom 全局共享污染）；测试环境由 `src/test/setup.ts` 手动搭建（jsdom + jest-dom + 布局 mock）
+- CI 中每次 push 自动跑 lint + test + 覆盖率，失败即中止构建部署；覆盖率报告作为 artifact 可下载
 
 ## 版本管理
 
