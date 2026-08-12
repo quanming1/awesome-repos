@@ -1,0 +1,31 @@
+{
+  "schema": 2,
+  "updated_at": "2026-08-12",
+  "categories": [
+    {
+      "key": "ai-agents",
+      "label": "AI Agent",
+      "files": ["data/ai-agents.json"]
+    },
+    {
+      "key": "dev-tools",
+      "label": "开发工具",
+      "files": ["data/dev-tools.json"]
+    },
+    {
+      "key": "code-review",
+      "label": "代码审查与安全",
+      "files": ["data/code-review.json"]
+    },
+    {
+      "key": "sre-ops",
+      "label": "运维 / 可观测",
+      "files": ["data/sre-ops.json"]
+    },
+    {
+      "key": "mcp",
+      "label": "MCP 生态",
+      "files": ["data/mcp.json"]
+    }
+  ]
+}

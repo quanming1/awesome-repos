@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+dist-ssr/
+
+# misc
+*.local
+*.log
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/

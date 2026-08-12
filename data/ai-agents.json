@@ -1,4 +1,5 @@
 {
+  "schema": 2,
   "updated_at": "2026-08-12",
   "repos": [
     {
@@ -8,7 +9,11 @@
       "description": "Open Source Autonomous Software Development System. 开源自主软件开发系统，从 issue 到 PR 全自动。",
       "language": "Rust",
       "updated": "2026-07-07",
-      "topics": ["agent", "ai-developer", "autonomous-agents"]
+      "topics": [
+        "agent",
+        "ai-developer",
+        "autonomous-agents"
+      ]
     },
     {
       "name": "clawkwork/clawk",
@@ -17,7 +22,12 @@
       "description": "Give coding agents a disposable Linux VM, not your laptop. 给 coding agent 一次性 Linux VM，不污染本地环境。",
       "language": "Go",
       "updated": "2026-08-05",
-      "topics": ["agent-sandbox", "ai-agents", "claude-code", "codex"]
+      "topics": [
+        "agent-sandbox",
+        "ai-agents",
+        "claude-code",
+        "codex"
+      ]
     },
     {
       "name": "MadAppGang/claudish",
@@ -26,7 +36,11 @@
       "description": "Claude Code. Any Model. 让 Claude Code 用任意模型。",
       "language": "TypeScript",
       "updated": "2026-08-11",
-      "topics": ["ai", "claude", "claudecode"]
+      "topics": [
+        "ai",
+        "claude",
+        "claudecode"
+      ]
     },
     {
       "name": "FailproofAI/failproofai",
@@ -35,7 +49,12 @@
       "description": "Runtime failure resolution for coding agents. 拦截 agent 死循环、危险操作、secret 泄漏，本地零延迟。",
       "language": "TypeScript",
       "updated": "2026-08-11",
-      "topics": ["agent-reliability", "ai-agent", "claude-code", "claude-hooks"]
+      "topics": [
+        "agent-reliability",
+        "ai-agent",
+        "claude-code",
+        "claude-hooks"
+      ]
     },
     {
       "name": "usewhale/Whale",
@@ -44,7 +63,11 @@
       "description": "Blazingly fast, terminal-first AI coding agent for DeepSeek. ~98% prompt cache hit rate, 1M context. 面向 DeepSeek 的终端 coding agent。",
       "language": "Go",
       "updated": "2026-08-11",
-      "topics": ["coding-agent", "deepseek", "mcp"]
+      "topics": [
+        "coding-agent",
+        "deepseek",
+        "mcp"
+      ]
     },
     {
       "name": "qwen-code-dev-bot/oh-my-cli",
@@ -53,7 +76,11 @@
       "description": "A minimal autonomous code-agent CLI built with Qwen Code. 基于 Qwen Code 的极简自主编码 agent CLI。",
       "language": "TypeScript",
       "updated": "2026-08-12",
-      "topics": ["agent", "cli", "coding-agent"]
+      "topics": [
+        "agent",
+        "cli",
+        "coding-agent"
+      ]
     }
   ]
 }

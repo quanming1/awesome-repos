@@ -1,4 +1,5 @@
 {
+  "schema": 2,
   "updated_at": "2026-08-12",
   "repos": [
     {
@@ -8,7 +9,11 @@
       "description": "Agentic AI security tool that applies proactive, attacker-first analysis directly to source code. Capital One 出品，攻击者视角源码漏洞分析。",
       "language": "Python",
       "updated": "2026-08-03",
-      "topics": ["security", "code-analysis", "ai-agents"]
+      "topics": [
+        "security",
+        "code-analysis",
+        "ai-agents"
+      ]
     },
     {
       "name": "google/mantis",
@@ -17,7 +22,11 @@
       "description": "A modular, stack-agnostic toolkit of security review skills for AI coding agents to autonomously find, reproduce, and patch vulnerabilities. 谷歌安全审查 skills。",
       "language": "",
       "updated": "2026-07-25",
-      "topics": ["security", "code-review", "ai-agents"]
+      "topics": [
+        "security",
+        "code-review",
+        "ai-agents"
+      ]
     },
     {
       "name": "codexstar69/bug-hunter",
@@ -26,7 +35,12 @@
       "description": "Adversarial AI bug hunter with auto-fix. 多 agent 管线找漏洞/逻辑错误并自动修复。",
       "language": "JavaScript",
       "updated": "2026-08-03",
-      "topics": ["ai-code-review", "bug-detection", "claude-code", "codex"]
+      "topics": [
+        "ai-code-review",
+        "bug-detection",
+        "claude-code",
+        "codex"
+      ]
     },
     {
       "name": "Community-Access/accessibility-agents",
@@ -35,7 +49,12 @@
       "description": "Accessibility review agents enforcing WCAG 2.2 AA compliance. 11 个无障碍审查 agent。",
       "language": "JavaScript",
       "updated": "2026-08-11",
-      "topics": ["a11y", "accessibility", "claude", "wcag"]
+      "topics": [
+        "a11y",
+        "accessibility",
+        "claude",
+        "wcag"
+      ]
     },
     {
       "name": "spencermarx/open-code-review",
@@ -44,7 +63,11 @@
       "description": "AI-powered multi-agent code review. Simulates a customizable team of Engineers with built-in discourse. AI 多 agent 代码审查。",
       "language": "TypeScript",
       "updated": "2026-07-28",
-      "topics": ["ai", "code-review", "claude-code"]
+      "topics": [
+        "ai",
+        "code-review",
+        "claude-code"
+      ]
     },
     {
       "name": "TheMorpheus407/RepoLens",
@@ -53,7 +76,12 @@
       "description": "Multi-lens code audit tool — 280 expert AI agents for code review, security testing, and infrastructure auditing. 280 专家 agent 代码审计。",
       "language": "Shell",
       "updated": "2026-08-11",
-      "topics": ["code-review", "security", "audit", "ai-agents"]
+      "topics": [
+        "code-review",
+        "security",
+        "audit",
+        "ai-agents"
+      ]
     }
   ]
 }

@@ -1,4 +1,5 @@
 {
+  "schema": 2,
   "updated_at": "2026-08-12",
   "repos": [
     {
@@ -8,7 +9,11 @@
       "description": "Fast, context-efficient repository tools for AI agents (MCP). 高性价比仓库上下文 MCP 工具，Rust 实现。",
       "language": "Rust",
       "updated": "2026-08-10",
-      "topics": ["mcp", "context", "ai-agents"]
+      "topics": [
+        "mcp",
+        "context",
+        "ai-agents"
+      ]
     },
     {
       "name": "bgauryy/octocode",
@@ -17,7 +22,12 @@
       "description": "Code research platform for AI agents; find, understand, and prove context across your code and all of GitHub. 代码研究平台，MCP 或 CLI。",
       "language": "TypeScript",
       "updated": "2026-08-10",
-      "topics": ["code-intelligence", "mcp", "cli", "ai-agents"]
+      "topics": [
+        "code-intelligence",
+        "mcp",
+        "cli",
+        "ai-agents"
+      ]
     },
     {
       "name": "divar-ir/ai-doc-gen",
@@ -26,7 +36,11 @@
       "description": "AI-powered multi-agent system that automatically analyzes codebases and generates comprehensive documentation. 多 agent 自动生成代码文档。",
       "language": "Python",
       "updated": "2026-07-21",
-      "topics": ["ai-documentation", "claude-code", "multi-agent"]
+      "topics": [
+        "ai-documentation",
+        "claude-code",
+        "multi-agent"
+      ]
     },
     {
       "name": "harshkedia177/axon",
@@ -35,7 +49,12 @@
       "description": "Graph-powered code intelligence engine — indexes codebases into a knowledge graph, exposed via MCP. 知识图谱代码智能引擎，含死代码检测。",
       "language": "Python",
       "updated": "2026-08-03",
-      "topics": ["knowledge-graph", "code-intelligence", "mcp", "dead-code-detection"]
+      "topics": [
+        "knowledge-graph",
+        "code-intelligence",
+        "mcp",
+        "dead-code-detection"
+      ]
     },
     {
       "name": "rajudandigam/agent-inspect",
@@ -44,7 +63,12 @@
       "description": "Local execution trees for TypeScript AI agents. 把 TS agent 的运行轨迹变成可读执行树，本地调试 agent 行为。",
       "language": "TypeScript",
       "updated": "2026-08-08",
-      "topics": ["debugging", "devtools", "cli", "ai-agents"]
+      "topics": [
+        "debugging",
+        "devtools",
+        "cli",
+        "ai-agents"
+      ]
     },
     {
       "name": "ReviewStage/stage-cli",
@@ -53,7 +77,11 @@
       "description": "A viewer for reviewing local code changes in small individual chapters. Works with any AI agent. 本地改动分章节审查。",
       "language": "TypeScript",
       "updated": "2026-08-12",
-      "topics": ["code-review", "cli", "developer-tools"]
+      "topics": [
+        "code-review",
+        "cli",
+        "developer-tools"
+      ]
     }
   ]
 }

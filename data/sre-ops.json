@@ -1,4 +1,5 @@
 {
+  "schema": 2,
   "updated_at": "2026-08-12",
   "repos": [
     {
@@ -8,7 +9,11 @@
       "description": "Give your AI agent a Pup — a CLI companion with 200+ commands across 33+ Datadog products. Datadog 官方 agent CLI 伴生。",
       "language": "Rust",
       "updated": "2026-08-11",
-      "topics": ["cli", "observability", "datadog"]
+      "topics": [
+        "cli",
+        "observability",
+        "datadog"
+      ]
     },
     {
       "name": "VersusControl/versus-incident",
@@ -17,7 +22,12 @@
       "description": "Self-hosted AI SRE agent. Learns what your system normally looks like and escalates only what is new. 自托管 AI SRE agent。",
       "language": "Go",
       "updated": "2026-08-11",
-      "topics": ["ai-sre", "devops", "alerting", "on-call"]
+      "topics": [
+        "ai-sre",
+        "devops",
+        "alerting",
+        "on-call"
+      ]
     },
     {
       "name": "ongridio/ongrid",
@@ -26,7 +36,12 @@
       "description": "An ops AI Agent that understands your infrastructure, finds the root cause, and fixes it — from Slack, Telegram, Lark or DingTalk. 基础设施 ops agent。",
       "language": "Go",
       "updated": "2026-08-11",
-      "topics": ["aiops", "devops", "chatops", "root-cause-analysis"]
+      "topics": [
+        "aiops",
+        "devops",
+        "chatops",
+        "root-cause-analysis"
+      ]
     },
     {
       "name": "databufflabs/databuff",
@@ -35,7 +50,12 @@
       "description": "AI-native OpenTelemetry APM with multi-agent root-cause analysis across traces, metrics, and service topology. AI 原生 APM 多 agent 根因分析。",
       "language": "Java",
       "updated": "2026-08-12",
-      "topics": ["apm", "aiops", "opentelemetry", "observability"]
+      "topics": [
+        "apm",
+        "aiops",
+        "opentelemetry",
+        "observability"
+      ]
     },
     {
       "name": "Arvo-AI/aurora",
@@ -44,7 +64,12 @@
       "description": "Open source AI-powered agentic incident management & root cause analysis for SREs. Apache 2.0. 开源 agentic 事故管理与 RCA。",
       "language": "Python",
       "updated": "2026-08-11",
-      "topics": ["aiops", "incident-management", "sre", "langgraph"]
+      "topics": [
+        "aiops",
+        "incident-management",
+        "sre",
+        "langgraph"
+      ]
     },
     {
       "name": "kelos-dev/kelos",
@@ -53,7 +78,12 @@
       "description": "The Kubernetes-native framework for orchestrating autonomous AI coding agents. Kubernetes 原生编排 coding agents。",
       "language": "Go",
       "updated": "2026-08-12",
-      "topics": ["kubernetes", "agentic-ai", "ci-cd", "claude"]
+      "topics": [
+        "kubernetes",
+        "agentic-ai",
+        "ci-cd",
+        "claude"
+      ]
     }
   ]
 }
