@@ -13,7 +13,8 @@
         "cli",
         "observability",
         "datadog"
-      ]
+      ],
+      "note": "Datadog 官方给 agent 的 CLI 伴生：200+ 命令覆盖 33 个产品，用 Datadog 的团队让 agent 查监控很方便。"
     },
     {
       "name": "VersusControl/versus-incident",
@@ -27,7 +28,8 @@
         "devops",
         "alerting",
         "on-call"
-      ]
+      ],
+      "note": "自托管 AI SRE agent：学系统基线、只升级真正的新问题并接入 on-call，告警疲劳解药。"
     },
     {
       "name": "ongridio/ongrid",
@@ -41,7 +43,8 @@
         "devops",
         "chatops",
         "root-cause-analysis"
-      ]
+      ],
+      "note": "从 Slack/飞书直接指挥的运维 agent，能理解基础设施、找根因、直接修复，值班神器。"
     },
     {
       "name": "databufflabs/databuff",
@@ -55,7 +58,8 @@
         "aiops",
         "opentelemetry",
         "observability"
-      ]
+      ],
+      "note": "AI 原生 APM：多 agent 跨 trace/指标/拓扑做根因分析，OpenTelemetry 生态，排查分布式问题快。"
     },
     {
       "name": "Arvo-AI/aurora",
@@ -69,7 +73,8 @@
         "incident-management",
         "sre",
         "langgraph"
-      ]
+      ],
+      "note": "开源 agentic 事故管理与根因分析，Apache 2.0，接 PagerDuty/Datadog/Grafana，SRE 团队可自建。"
     },
     {
       "name": "kelos-dev/kelos",
@@ -83,7 +88,8 @@
         "agentic-ai",
         "ci-cd",
         "claude"
-      ]
+      ],
+      "note": "Kubernetes 原生编排自主 coding agent，把 agent 当 Pod 调度，需要大规模跑编码 agent 的团队看它。"
     }
   ]
 }

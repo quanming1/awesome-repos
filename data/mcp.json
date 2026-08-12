@@ -14,7 +14,8 @@
         "wechat",
         "rss",
         "ai-agent"
-      ]
+      ],
+      "note": "微信公众号文章导出 API：整号一键导出 7 种格式，带 RSS 订阅和 MCP，做公众号内容聚合很方便。"
     },
     {
       "name": "Tencent/BrowserSkill",
@@ -27,7 +28,8 @@
         "browser-use",
         "agent",
         "cli"
-      ]
+      ],
+      "note": "腾讯出品：让 agent 用你已登录的真实浏览器，CLI+扩展，浏览器自动化场景不用重新登录。"
     },
     {
       "name": "golf-mcp/golf",
@@ -40,7 +42,8 @@
         "mcp",
         "agent-runtime",
         "ai-infrastructure"
-      ]
+      ],
+      "note": "生产级 MCP server 框架：自带认证、可观测、调试器、遥测，要自建 MCP 服务时省事。"
     },
     {
       "name": "witchan/ios-mcp",
@@ -54,7 +57,8 @@
         "ios",
         "automation",
         "developer-tool"
-      ]
+      ],
+      "note": "越狱 iPhone 的 MCP 管理工具，让 agent 检查和控制 iOS 设备，iOS 自动化测试场景可用。"
     },
     {
       "name": "pab1it0/prometheus-mcp-server",
@@ -68,7 +72,8 @@
         "prometheus",
         "devops",
         "observability"
-      ]
+      ],
+      "note": "让 LLM/agent 通过 MCP 查 Prometheus 指标，告警分析、容量问答场景直接接。"
     },
     {
       "name": "sammcj/mcp-devtools",
@@ -82,7 +87,8 @@
         "devtools",
         "coding",
         "ai"
-      ]
+      ],
+      "note": "常用开发工具的模块化 MCP server，Go 实现，给 agent 接一批通用 devtools 能力。"
     }
   ]
 }

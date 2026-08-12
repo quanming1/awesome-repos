@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import type { Repo } from '../types'
+import { displayDesc } from '../lib/utils'
 
 export const RepoCard = memo(function RepoCard({ repo }: { repo: Repo }) {
   const href = repo.url || `https://github.com/${repo.name}`
@@ -8,15 +9,10 @@ export const RepoCard = memo(function RepoCard({ repo }: { repo: Repo }) {
 
   return (
     <div className="card">
-      <a
-        className="name"
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a className="name" href={href} target="_blank" rel="noopener noreferrer">
         {repo.name}
       </a>
-      <div className="desc">{repo.description || ''}</div>
+      <div className="desc">{displayDesc(repo)}</div>
       <div className="meta">
         <span className="stars">★ {repo.stars ?? '-'}</span>
         {lang}

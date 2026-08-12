@@ -2,11 +2,16 @@ import { useEffect, useMemo, useState } from 'react'
 import { fetchAllCategories, fetchCategory, fetchMeta } from './api'
 import type { LoadedCategory, Meta, Repo } from './types'
 import { useTheme } from './hooks/useTheme'
+import { useViewMode } from './hooks/useViewMode'
+import { filterAndSort, pageCount, slicePage } from './lib/utils'
 import { CategoryTabs, SearchBox } from './components/Controls'
 import { Pagination } from './components/Pagination'
 import { RepoCard } from './components/RepoCard'
 import { Skeleton } from './components/Skeleton'
-import { VirtualRepoList } from './components/VirtualRepoList'
+import { ViewSwitch } from './components/ViewSwitch'
+import { VirtualContainer } from './components/VirtualContainer'
+import { ListView } from './components/views/ListView'
+import { TableView } from './components/views/TableView'
 
 const PAGE_SIZE = 100
 
@@ -17,9 +22,10 @@ type ViewState =
 
 export default function App() {
   const { theme, toggle } = useTheme()
+  const { view, change: changeView } = useViewMode()
 
   const [meta, setMeta] = useState<Meta | null>(null)
-  const [view, setView] = useState<ViewState>({ status: 'loading' })
+  const [viewState, setViewState] = useState<ViewState>({ status: 'loading' })
   const [loaded, setLoaded] = useState<Record<string, LoadedCategory>>({})
   const [activeKey, setActiveKey] = useState('all')
   const [query, setQuery] = useState('')
@@ -38,9 +44,9 @@ export default function App() {
         const map: Record<string, LoadedCategory> = {}
         for (const c of cats) map[c.key] = c
         setLoaded(map)
-        setView({ status: 'ready' })
+        setViewState({ status: 'ready' })
       } catch (e) {
-        if (!cancelled) setView({ status: 'error', message: String(e) })
+        if (!cancelled) setViewState({ status: 'error', message: String(e) })
       }
     })()
     return () => {
@@ -48,7 +54,7 @@ export default function App() {
     }
   }, [])
 
-  // 切换分类：未加载则懒加载该分类（保留已加载的）
+  // 切换分类：未加载则懒加载（保留已加载的）
   const selectCategory = async (key: string) => {
     setActiveKey(key)
     setPage(1)
@@ -57,7 +63,7 @@ export default function App() {
       const c = await fetchCategory(meta.categories.find((x) => x.key === key)!)
       setLoaded((prev) => (prev[key] ? prev : { ...prev, [key]: c }))
     } catch {
-      /* 忽略：已渲染的列表保留 */
+      /* 保留已渲染列表 */
     }
   }
 
@@ -66,37 +72,33 @@ export default function App() {
     [loaded],
   )
 
-  // 过滤 + 排序
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    let list: Repo[]
-    if (activeKey === 'all') list = allRepos
-    else list = loaded[activeKey]?.repos ?? []
-    if (q) {
-      list = list.filter(
-        (r) =>
-          r.name.toLowerCase().includes(q) ||
-          (r.description ?? '').toLowerCase().includes(q) ||
-          (r.topics ?? []).some((t) => t.toLowerCase().includes(q)),
-      )
-    }
-    return [...list].sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
-  }, [allRepos, activeKey, query, loaded])
+  const sourceRepos = useMemo(() => {
+    if (activeKey === 'all') return allRepos
+    return loaded[activeKey]?.repos ?? []
+  }, [allRepos, activeKey, loaded])
+
+  // 过滤 + 排序（纯函数，可单测）
+  const filtered = useMemo(
+    () => filterAndSort(sourceRepos, query),
+    [sourceRepos, query],
+  )
 
   // 分页
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
-  const pageRepos = useMemo(() => {
-    const p = Math.min(page, pageCount)
-    return filtered.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE)
-  }, [filtered, page, pageCount])
+  const totalPages = useMemo(
+    () => pageCount(filtered.length, PAGE_SIZE),
+    [filtered.length],
+  )
+  const pageRepos = useMemo(
+    () => slicePage(filtered, page, PAGE_SIZE),
+    [filtered, page, PAGE_SIZE],
+  )
 
-  // 变更触发回第一页
   useEffect(() => {
     setPage(1)
   }, [activeKey, query])
 
   const isActiveLoading =
-    view.status !== 'ready' ||
+    viewState.status !== 'ready' ||
     (activeKey !== 'all' && !loaded[activeKey] && meta !== null)
 
   return (
@@ -121,6 +123,7 @@ export default function App() {
               onChange={selectCategory}
             />
           )}
+          <ViewSwitch view={view} onChange={changeView} />
         </div>
         <button className="theme-toggle" onClick={toggle} title="切换主题">
           {theme === 'light' ? '🌙' : '☀️'}
@@ -128,28 +131,32 @@ export default function App() {
       </header>
 
       <main>
-        {view.status === 'error' ? (
-          <div className="empty">加载失败：{view.message}</div>
+        {viewState.status === 'error' ? (
+          <div className="empty">加载失败：{viewState.message}</div>
         ) : isActiveLoading ? (
           <Skeleton />
         ) : filtered.length === 0 ? (
           <div className="empty">没有找到匹配的仓库</div>
-        ) : filtered.length > PAGE_SIZE ? (
+        ) : (
           <>
             <Pagination
               page={page}
-              pageCount={pageCount}
+              pageCount={totalPages}
               total={filtered.length}
               onChange={setPage}
             />
-            <VirtualRepoList repos={pageRepos} />
+            {view === 'card' && (
+              <VirtualContainer
+                items={pageRepos}
+                estimateSize={170}
+                className="vlist"
+                getKey={(r: Repo) => `c-${r.name}`}
+                renderItem={(r) => <RepoCard repo={r} />}
+              />
+            )}
+            {view === 'list' && <ListView repos={pageRepos} />}
+            {view === 'table' && <TableView repos={pageRepos} />}
           </>
-        ) : (
-          <div className="cards">
-            {filtered.map((r) => (
-              <RepoCard key={r.name} repo={r} />
-            ))}
-          </div>
         )}
       </main>
 

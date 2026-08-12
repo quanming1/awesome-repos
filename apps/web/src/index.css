@@ -1,21 +1,24 @@
-/* ============ 主题变量：默认亮色（:root 无 data-theme 也是亮色），dark 覆盖 ============ */
+/* ============ 稀土掘金风格主题变量：默认亮色，暗色覆盖 ============ */
 :root {
-  --bg: #f6f8fa;
+  --bg: #f5f6f7;
   --bg-grad: #ffffff;
   --panel: #ffffff;
-  --border: #d0d7de;
-  --text: #1f2328;
-  --muted: #656d76;
-  --accent: #0969da;
-  --accent-soft: #ddf4ff;
-  --accent-border: #54aeff66;
-  --star: #e3a008;
-  --chip-bg: #ddf4ff;
-  --chip-border: #54aeff55;
-  --sk: #eaeef2;
-  --shadow: 0 1px 3px rgba(31, 35, 40, 0.08);
-  --shadow-hover: 0 4px 12px rgba(31, 35, 40, 0.12);
-  --code-bg: #eff2f5;
+  --border: #e4e6eb;
+  --border-strong: #d0d7de;
+  --text: #1d2129;
+  --muted: #86909c;
+  --accent: #1e80ff;
+  --accent-hover: #0069e0;
+  --accent-soft: #e8f3ff;
+  --accent-border: #1e80ff33;
+  --star: #ff7d00;
+  --chip-bg: #f2f3f5;
+  --chip-border: #e4e6eb;
+  --sk: #eef0f2;
+  --shadow: 0 1px 2px rgba(29, 33, 41, 0.04);
+  --shadow-hover: 0 6px 16px rgba(29, 33, 41, 0.1);
+  --code-bg: #f2f3f5;
+  --row-hover: #f7f8fa;
 }
 
 :root[data-theme='dark'] {
@@ -23,18 +26,21 @@
   --bg-grad: #10141c;
   --panel: #161b22;
   --border: #30363d;
+  --border-strong: #3d444d;
   --text: #e6edf3;
   --muted: #8b949e;
-  --accent: #58a6ff;
+  --accent: #4c9aff;
+  --accent-hover: #79b8ff;
   --accent-soft: #1f6feb1f;
   --accent-border: #388bfd55;
   --star: #f0b429;
-  --chip-bg: #1f6feb1f;
-  --chip-border: #388bfd55;
+  --chip-bg: #21262d;
+  --chip-border: #30363d;
   --sk: #21262d;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.5);
   --code-bg: #21262d;
+  --row-hover: #1c2128;
 }
 
 * {
@@ -63,21 +69,21 @@ body {
 code {
   background: var(--code-bg);
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: 3px;
   font-size: 0.9em;
 }
 
-/* ============ Header ============ */
+/* ============ Header（掘金风格顶栏） ============ */
 header {
-  padding: 36px 20px 20px;
+  padding: 28px 20px 16px;
   text-align: center;
   border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, var(--bg-grad) 0%, var(--bg) 100%);
+  background: var(--bg-grad);
   position: relative;
 }
 
 header h1 {
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.5px;
 }
@@ -89,13 +95,13 @@ header h1 .dot {
 header .sub {
   color: var(--muted);
   font-size: 14px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 header .stats {
   color: var(--muted);
   font-size: 13px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 header .stats b {
@@ -104,15 +110,15 @@ header .stats b {
 
 .theme-toggle {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text);
-  font-size: 18px;
+  font-size: 17px;
   cursor: pointer;
   transition: border-color 0.15s, transform 0.15s;
   box-shadow: var(--shadow);
@@ -125,7 +131,7 @@ header .stats b {
 
 .controls {
   max-width: 1080px;
-  margin: 18px auto 0;
+  margin: 16px auto 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -134,10 +140,10 @@ header .stats b {
 }
 
 #search {
-  flex: 1 1 260px;
-  max-width: 400px;
-  padding: 9px 14px;
-  border-radius: 8px;
+  flex: 1 1 240px;
+  max-width: 360px;
+  padding: 8px 14px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text);
@@ -154,14 +160,46 @@ header .stats b {
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
 }
 
 .tab {
-  padding: 7px 14px;
-  border-radius: 999px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tab:hover {
+  color: var(--accent);
+}
+
+.tab.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+/* ============ 视图切换 ============ */
+.view-switch {
+  display: inline-flex;
   border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: none;
   background: transparent;
   color: var(--muted);
   font-size: 13px;
@@ -169,34 +207,48 @@ header .stats b {
   transition: all 0.15s;
 }
 
-.tab:hover {
-  color: var(--text);
-  border-color: var(--muted);
+.view-btn + .view-btn {
+  border-left: 1px solid var(--border);
 }
 
-.tab.active {
-  background: var(--chip-bg);
-  border-color: var(--accent-border);
+.view-btn:hover {
   color: var(--accent);
+}
+
+.view-btn.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.view-icon {
+  font-size: 14px;
+  line-height: 1;
 }
 
 /* ============ Main ============ */
 main {
   max-width: 1080px;
-  margin: 24px auto 60px;
-  padding: 0 20px;
+  margin: 20px auto 60px;
+  padding: 0 16px;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 14px;
+/* ============ 卡片视图（掘金卡片） ============ */
+.vlist {
+  height: calc(100vh - 300px);
+  min-height: 400px;
+  overflow-y: auto;
+  border-radius: 6px;
+}
+
+.vlist .vlist-item {
+  padding: 0 4px 12px;
 }
 
 .card {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -206,7 +258,7 @@ main {
 }
 
 .card:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-border);
   transform: translateY(-2px);
   box-shadow: var(--shadow-hover);
 }
@@ -220,6 +272,7 @@ main {
 }
 
 .card .name:hover {
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
@@ -248,13 +301,167 @@ main {
 
 .card .meta .lang::before {
   content: '● ';
-  color: #6e7681;
+  color: #86909c;
 }
 
 .card .meta .updated {
   margin-left: auto;
 }
 
+/* ============ 列表视图 ============ */
+.vlist-list {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+
+.list-row:last-child {
+  border-bottom: none;
+}
+
+.list-row:hover {
+  background: var(--row-hover);
+}
+
+.list-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.list-name:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.list-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.list-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.list-meta .stars {
+  color: var(--star);
+  font-weight: 600;
+}
+
+/* ============ 表格视图 ============ */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.repo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.repo-table th {
+  background: var(--row-hover);
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.repo-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.repo-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.repo-table tbody tr {
+  transition: background 0.12s;
+}
+
+.repo-table tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.repo-table .col-name {
+  white-space: nowrap;
+}
+
+.repo-table .col-name a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.repo-table .col-name a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.repo-table .col-desc {
+  color: var(--muted);
+  max-width: 360px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.repo-table .col-stars {
+  color: var(--star);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.repo-table .col-lang,
+.repo-table .col-updated {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.repo-table .col-tags .topics {
+  flex-wrap: nowrap;
+}
+
+/* ============ 标签 chip ============ */
 .topics {
   display: flex;
   flex-wrap: wrap;
@@ -263,33 +470,14 @@ main {
 
 .topic {
   font-size: 11px;
-  color: var(--accent);
+  color: var(--muted);
   background: var(--chip-bg);
   border: 1px solid var(--chip-border);
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 3px;
 }
 
-/* ============ 虚拟列表 ============ */
-.vlist {
-  height: calc(100vh - 280px);
-  min-height: 400px;
-  overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
-  padding: 14px;
-}
-
-.vlist .vlist-item {
-  padding: 0 4px 14px;
-}
-
-.vlist .card {
-  box-shadow: none;
-}
-
-/* ============ 分页 ============ */
+/* ============ 分页（掘金风格） ============ */
 .pagination {
   display: flex;
   align-items: center;
@@ -314,7 +502,7 @@ main {
   min-width: 32px;
   height: 32px;
   padding: 0 8px;
-  border-radius: 8px;
+  border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text);
@@ -329,9 +517,9 @@ main {
 }
 
 .page-btns button.active {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -348,7 +536,7 @@ main {
 
 /* ============ 骨架屏 ============ */
 .sk {
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--sk);
   animation: pulse 1.4s ease-in-out infinite;
 }
@@ -390,7 +578,7 @@ footer {
   text-align: center;
   color: var(--muted);
   font-size: 12px;
-  padding: 24px;
+  padding: 20px;
   border-top: 1px solid var(--border);
 }
 
@@ -400,15 +588,21 @@ footer a {
 }
 
 @media (max-width: 640px) {
-  .cards {
-    grid-template-columns: 1fr;
-  }
   header h1 {
-    font-size: 20px;
+    font-size: 19px;
+  }
+  .list-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .list-meta {
+    width: 100%;
+    justify-content: space-between;
   }
   .theme-toggle {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     font-size: 15px;
   }
 }

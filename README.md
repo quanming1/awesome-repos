@@ -10,9 +10,17 @@
 - **pnpm monorepo**（workspace：`apps/*`）
 - **React 19 + TypeScript + Vite**（`apps/web`）
 - **@tanstack/react-virtual** 虚拟列表
+- **Vitest + Testing Library** 单元测试 / 冒烟测试 / 覆盖率
 - **GitHub Actions** 自动构建部署 Pages
 
-页面特性：亮/暗主题切换（默认亮色，localStorage 记忆）、分类导航、关键词搜索（名称/描述/标签）、按 stars 排序、分页 + 虚拟列表（大数据量流畅）、骨架屏加载、响应式。
+## 页面特性
+
+- **三视图切换**：卡片 / 列表 / 表格（工具栏切换，localStorage 记忆）
+- **稀土掘金风格 UI**，亮/暗主题切换（默认亮色，localStorage 记忆）
+- 分类导航（由 `meta.json` 驱动，新增分类不用改代码）
+- 关键词搜索（名称 / 描述 / 个人备注 / 标签）
+- 按 stars 排序、分页 + 虚拟列表（大数据量流畅）
+- 骨架屏加载、响应式
 
 ## 项目结构
 
@@ -21,21 +29,19 @@ awesome-repos/
 ├── apps/
 │   └── web/                # React 应用（Vite + TS）
 │       ├── src/
-│       │   ├── App.tsx         # 主页面：状态、过滤、分页、虚拟列表联动
+│       │   ├── App.tsx         # 主页面：状态、过滤、分页、三视图联动
 │       │   ├── api.ts          # 数据加载：meta → 分类懒加载 → 分片合并 → 缓存
-│       │   ├── types.ts        # JSON 协议 v2 类型定义
-│       │   ├── hooks/useTheme.ts  # 主题 hook
-│       │   └── components/     # RepoCard / VirtualRepoList / Pagination / Controls / Skeleton
-│       └── vite.config.ts      # base: './'（子路径部署）
+│       │   ├── lib/utils.ts    # 纯函数：过滤/排序/分页（可单测）
+│       │   ├── hooks/          # useTheme / useViewMode
+│       │   ├── components/     # RepoCard / Pagination / Controls / Skeleton / 视图组件
+│       │   └── *.test.ts(x)    # 单测 + App 冒烟测试
+│       └── vitest.config.ts    # 测试与覆盖率配置
 ├── data/                   # 数据（协议 v2，见下）
-│   ├── meta.json               # 分类索引（含 label 与文件列表，支持分片）
-│   ├── ai-agents.json          # AI Agent
-│   ├── dev-tools.json          # 开发工具
-│   ├── code-review.json        # 代码审查与安全
-│   ├── sre-ops.json            # 运维 / 可观测
-│   └── mcp.json                # MCP 生态
-├── .github/workflows/deploy.yml  # 自动构建 + 部署 Pages
-└── AGENTS.md                # AI Agent 维护本仓库的指令
+│   ├── meta.json               # 分类索引（label 与文件列表，支持分片）
+│   └── <分类>.json             # 各分类仓库列表
+├── .github/workflows/deploy.yml  # 测试 + 构建 + 部署 Pages
+├── CHANGELOG.md            # 版本变更记录（JSON 数据变更不入此文件）
+└── AGENTS.md               # AI Agent 维护本仓库的指令
 ```
 
 ## JSON 协议 v2
@@ -52,8 +58,7 @@ awesome-repos/
 }
 ```
 
-- `files` 支持**分片**：分类超过 150 条时拆成 `data/<key>/1.json`、`2.json`…，在 `files` 里按顺序列出，页面自动合并去重
-- 分类的 `label` 由 meta 驱动，**新增/改名分类只需改 meta.json**，不用动代码
+`files` 支持**分片**：分类超过 150 条时拆成 `data/<key>/1.json`、`2.json`…，页面自动合并去重。
 
 ### 分类数据文件
 
@@ -66,7 +71,8 @@ awesome-repos/
       "name": "owner/repo",
       "url": "https://github.com/owner/repo",
       "stars": 1234,
-      "description": "一句话中文说明",
+      "description": "readme 摘要（可选）",
+      "note": "个人一句话描述：这仓库解决什么问题（可选，页面优先展示）",
       "language": "Go",
       "updated": "2026-08-01",
       "topics": ["tag1", "tag2"]
@@ -75,18 +81,23 @@ awesome-repos/
 }
 ```
 
-字段：`name`/`url` 必填；`stars`/`language`/`updated` 可选（卡片展示）；`description` 建议中文一句话；`topics` 可选（标签 chip + 参与搜索）。
+字段说明：
+- `name` / `url` — 必填
+- `note` — **个人描述**（自己写的，区别于 readme 的 `description`），页面展示优先用 `note`
+- `description` — readme 摘要（可选）
+- `stars` / `language` / `updated` — 可选，卡片/表格展示
+- `topics` — 可选，标签 chip + 参与搜索
 
 ## 日常使用流程
 
 ```bash
-# 1. 查到好仓库 → 编辑对应 data/<分类>.json（按上面格式加一条，记得更新 updated_at）
-# 2. 提交推送（自动触发构建部署）
+# 1. 查到好仓库 → 编辑对应 data/<分类>.json（按上面格式加一条，更新 updated_at）
+# 2. 提交推送（自动触发测试 + 构建 + 部署）
 cd E:\awesome-repos
 git add data/
 git commit -m "add: owner/repo - 一句话"
 git push
-# 3. 约 1-2 分钟后刷新 https://quanming1.github.io/awesome-repos/ 即可看到
+# 3. 约 1-2 分钟后刷新 https://quanming1.github.io/awesome-repos/
 ```
 
 快速拿仓库字段：
@@ -99,20 +110,35 @@ gh api repos/owner/repo --jq '{name: .full_name, stars: .stargazers_count, langu
 
 ```bash
 pnpm install          # 安装依赖
-pnpm dev              # 本地开发（http://localhost:5173）
-pnpm build            # 类型检查 + 构建到 apps/web/dist
-pnpm preview          # 本地预览构建产物
+pnpm dev              # 本地开发
+pnpm build            # 类型检查 + 构建
+pnpm preview          # 预览构建产物
 ```
 
-本地预览注意：数据在仓库根 `data/`，开发时 Vite 的 `/data` 代理未配置，直接 `pnpm dev` 时页面加载不到 JSON。两种方式：
-1. `pnpm build` 后 `cp -r data apps/web/dist/data && pnpm preview`
-2. 或给 vite.config.ts 加一个 dev 代理（把 `/data` 指到仓库根）
+本地预览带数据：`pnpm build && cp -r data apps/web/dist/data && pnpm preview`
+
+## 测试与覆盖率
+
+```bash
+pnpm test             # 单元测试 + 冒烟测试（Vitest）
+pnpm test:watch       # 监听模式
+pnpm test:coverage    # 带覆盖率（v8，输出 html + lcov 到 apps/web/coverage/）
+```
+
+- 覆盖数据层（分片合并/去重/缓存）、工具函数（过滤/排序/分页）、组件（卡片/分页）、hooks（主题）、App 冒烟（加载/搜索/分类切换/视图切换/空态）
+- CI 中每次 push 自动跑测试，失败即中止构建部署；覆盖率报告作为 artifact 可下载
+
+## 版本管理
+
+- 版本号：根与 `apps/web` 的 `package.json` 同步（语义化版本）
+- 变更记录：`CHANGELOG.md`（**仅记录工程变更，`data/` JSON 数据变更不入此文件**）
+- 发版：更新版本号 + CHANGELOG 后，`git tag vX.Y.Z && git push --tags`
 
 ## 部署
 
-`.github/workflows/deploy.yml`：push 到 main 自动执行 `pnpm install --frozen-lockfile → pnpm build → cp -r data apps/web/dist/data → actions/deploy-pages`。
+`.github/workflows/deploy.yml`：push 到 main 自动执行 `test → build → cp data → deploy-pages`。
 GitHub Pages 已配置为 **GitHub Actions 部署**（Settings → Pages → Source: GitHub Actions）。
 
 ## 维护约定
 
-- 数据协议、分类规则、分片规则、构建命令等：见 **[AGENTS.md](./AGENTS.md)**（AI Agent 维护时必读）
+数据协议、分类/分片规则、测试要求、构建命令等：见 **[AGENTS.md](./AGENTS.md)**（AI Agent 维护时必读）。

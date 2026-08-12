@@ -13,7 +13,8 @@
         "security",
         "code-analysis",
         "ai-agents"
-      ]
+      ],
+      "note": "Capital One 出品的攻击者视角源码漏洞分析工具，安全扫描自动化，大厂背书质量有保证。"
     },
     {
       "name": "google/mantis",
@@ -26,7 +27,8 @@
         "security",
         "code-review",
         "ai-agents"
-      ]
+      ],
+      "note": "谷歌开源的安全审查 skills 集，让 agent 自主发现、复现、修复漏洞，安全团队参考价值高。"
     },
     {
       "name": "codexstar69/bug-hunter",
@@ -40,7 +42,8 @@
         "bug-detection",
         "claude-code",
         "codex"
-      ]
+      ],
+      "note": "对抗式 bug 猎手：多 agent 管线找漏洞/逻辑错误并自动修复，在安全分支上干活，敢用。"
     },
     {
       "name": "Community-Access/accessibility-agents",
@@ -54,7 +57,8 @@
         "accessibility",
         "claude",
         "wcag"
-      ]
+      ],
+      "note": "11 个无障碍审查 agent，强制 WCAG 2.2 AA 合规，做 toB/政务项目必须过无障碍时很有用。"
     },
     {
       "name": "spencermarx/open-code-review",
@@ -67,7 +71,8 @@
         "ai",
         "code-review",
         "claude-code"
-      ]
+      ],
+      "note": "模拟一个工程师团队做代码审查，带讨论过程，想要多人视角的 review 结果时用。"
     },
     {
       "name": "TheMorpheus407/RepoLens",
@@ -81,7 +86,8 @@
         "security",
         "audit",
         "ai-agents"
-      ]
+      ],
+      "note": "280 个专家 agent 做代码/安全/基础设施审计，覆盖面广，适合上线前全量体检。"
     }
   ]
 }

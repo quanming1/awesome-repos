@@ -1,32 +1,42 @@
-/** 虚拟列表：用 @tanstack/react-virtual 渲染可视区卡片 */
-import { memo, useRef } from 'react'
+/** 通用虚拟容器：接受 renderItem，用于卡片/列表等大列表视图 */
+import { useRef } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import type { Repo } from '../types'
-import { RepoCard } from './RepoCard'
+import type { ReactNode } from 'react'
 
-interface Props {
-  repos: Repo[]
+interface Props<T> {
+  items: T[]
+  renderItem: (item: T) => ReactNode
+  estimateSize?: number
   overscan?: number
+  className?: string
+  getKey: (item: T) => string
 }
 
-export const VirtualRepoList = memo(function VirtualRepoList({ repos, overscan = 8 }: Props) {
+export function VirtualContainer<T>({
+  items,
+  renderItem,
+  estimateSize = 170,
+  overscan = 8,
+  className = 'vlist',
+  getKey,
+}: Props<T>) {
   const parentRef = useRef<HTMLDivElement>(null)
   const virtualizer = useVirtualizer({
-    count: repos.length,
+    count: items.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => 170,
+    estimateSize: () => estimateSize,
     overscan,
   })
 
   return (
-    <div ref={parentRef} className="vlist">
+    <div ref={parentRef} className={className}>
       <div
         className="vlist-inner"
         style={{ height: virtualizer.getTotalSize(), position: 'relative' }}
       >
         {virtualizer.getVirtualItems().map((item) => (
           <div
-            key={item.key}
+            key={getKey(items[item.index])}
             className="vlist-item"
             style={{
               position: 'absolute',
@@ -36,10 +46,10 @@ export const VirtualRepoList = memo(function VirtualRepoList({ repos, overscan =
               transform: `translateY(${item.start}px)`,
             }}
           >
-            <RepoCard repo={repos[item.index]} />
+            {renderItem(items[item.index])}
           </div>
         ))}
       </div>
     </div>
   )
-})
+}

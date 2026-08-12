@@ -4,7 +4,10 @@ export interface Repo {
   name: string
   url: string
   stars?: number
+  /** readme 摘要（可选，自动抓取） */
   description?: string
+  /** 个人描述：自己写的一句话，说明这个仓库解决什么问题（非 readme） */
+  note?: string
   language?: string
   updated?: string
   topics?: string[]

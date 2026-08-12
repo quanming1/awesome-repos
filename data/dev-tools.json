@@ -13,7 +13,8 @@
         "mcp",
         "context",
         "ai-agents"
-      ]
+      ],
+      "note": "Rust 写的仓库上下文工具（MCP），给 agent 喂仓库信息时省 token 又快。"
     },
     {
       "name": "bgauryy/octocode",
@@ -27,7 +28,8 @@
         "mcp",
         "cli",
         "ai-agents"
-      ]
+      ],
+      "note": "代码研究平台：跨本地代码库和整个 GitHub 找上下文，MCP/CLI 双形态，理解大型代码库利器。"
     },
     {
       "name": "divar-ir/ai-doc-gen",
@@ -40,7 +42,8 @@
         "ai-documentation",
         "claude-code",
         "multi-agent"
-      ]
+      ],
+      "note": "多 agent 自动分析代码库生成文档，支持 GitLab 集成，接手老项目补文档时能省大量时间。"
     },
     {
       "name": "harshkedia177/axon",
@@ -54,7 +57,8 @@
         "code-intelligence",
         "mcp",
         "dead-code-detection"
-      ]
+      ],
+      "note": "把代码库索引成知识图谱再暴露给 MCP，还带死代码检测，理解模块依赖关系很直观。"
     },
     {
       "name": "rajudandigam/agent-inspect",
@@ -68,7 +72,8 @@
         "devtools",
         "cli",
         "ai-agents"
-      ]
+      ],
+      "note": "把 TS agent 的运行轨迹（工具调用/LLM 调用/失败）变成可读执行树，调试 agent 行为的利器。"
     },
     {
       "name": "ReviewStage/stage-cli",
@@ -81,7 +86,8 @@
         "code-review",
         "cli",
         "developer-tools"
-      ]
+      ],
+      "note": "把本地改动切成小章节逐个 review 的查看器，兼容任意 agent，审查大 diff 时心智负担小很多。"
     }
   ]
 }

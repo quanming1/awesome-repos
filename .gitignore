@@ -6,6 +6,9 @@ node_modules/
 dist/
 dist-ssr/
 
+# test coverage
+coverage/
+
 # misc
 *.local
 *.log

@@ -13,7 +13,8 @@
         "agent",
         "ai-developer",
         "autonomous-agents"
-      ]
+      ],
+      "note": "开源自主软件开发系统：给个 issue 就能自动产出 PR，适合研究 agent 端到端编码流程。"
     },
     {
       "name": "clawkwork/clawk",
@@ -27,7 +28,8 @@
         "ai-agents",
         "claude-code",
         "codex"
-      ]
+      ],
+      "note": "给 coding agent 开一次性 Linux VM 的沙箱工具，防止 agent 乱动本地环境，日常跑不信任的 agent 很实用。"
     },
     {
       "name": "MadAppGang/claudish",
@@ -40,7 +42,8 @@
         "ai",
         "claude",
         "claudecode"
-      ]
+      ],
+      "note": "把 Claude Code 换成任意模型跑，想用非官方模型体验最强 harness 时用它。"
     },
     {
       "name": "FailproofAI/failproofai",
@@ -54,7 +57,8 @@
         "ai-agent",
         "claude-code",
         "claude-hooks"
-      ]
+      ],
+      "note": "agent 运行时的安全网：拦截死循环、危险命令和 secret 泄漏，本地零延迟，适合给 Claude Code/Codex 挂防护。"
     },
     {
       "name": "usewhale/Whale",
@@ -67,7 +71,8 @@
         "coding-agent",
         "deepseek",
         "mcp"
-      ]
+      ],
+      "note": "DeepSeek 专用的终端 coding agent，prompt 缓存命中率高、上下文 1M，DeepSeek 重度用户值得试。"
     },
     {
       "name": "qwen-code-dev-bot/oh-my-cli",
@@ -80,7 +85,8 @@
         "agent",
         "cli",
         "coding-agent"
-      ]
+      ],
+      "note": "基于 Qwen Code 的极简自主编码 CLI，代码量小，适合读源码学 agent 循环怎么写的。"
     }
   ]
 }
