@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-08-12",
+  "updated_at": "2026-08-17",
   "repos": [
     {
       "name": "tmwgsicp/wechat-download-api",
@@ -89,6 +89,23 @@
         "ai"
       ],
       "note": "常用开发工具的模块化 MCP server，Go 实现，给 AI coding agent 提供一批通用开发工具能力。想给 agent 快速接入 lint、格式化、文件操作等常见 devtools 时，开箱即用，轻量好集成。"
+    },
+    {
+      "name": "vostride/agent-qa",
+      "url": "https://github.com/vostride/agent-qa",
+      "stars": 855,
+      "description": "AI-agent QA toolkit for natural-language API, CLI, browser, and mobile test plans, with CLI and MCP stdio interfaces.",
+      "language": "TypeScript",
+      "updated": "2026-08-17",
+      "topics": [
+        "ai-testing",
+        "mcp",
+        "qa-automation",
+        "browser-automation",
+        "end-to-end-testing",
+        "developer-tools"
+      ],
+      "note": "面向 AI agent 的 QA 工具包，用自然语言编排 API、CLI、浏览器和移动端测试计划，并保留视频与网络证据。既可通过 CLI 使用，也提供 MCP stdio 接口，适合需要复现 agent 失败、核对端到端行为的软件团队；模型、浏览器和设备提供商可能另行收费。"
     }
   ]
 }
